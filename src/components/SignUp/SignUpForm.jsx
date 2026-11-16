@@ -1,8 +1,12 @@
 import { useState } from "react";
 import Input from "../Input";
 import Button from "../Button";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 function SignUpForm(){
+    const navigate = useNavigate();
+
     const [fullName, setFullName] = useState("");
     const [birthDate, setBirthDate] = useState("");
     const [phone, setPhone] = useState("");
@@ -10,8 +14,12 @@ function SignUpForm(){
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
 
-    function handleSubmit(event){
+    const [loading, setLoading] = useState(false);
+    const [apiError, setApiError] = useState("");
+
+    async function handleSubmit(event){
         event.preventDefault();
+        setApiError("");
 
         if(!fullName.trim())
             return alert("Preencha o campo nome completo.");
@@ -32,11 +40,43 @@ function SignUpForm(){
             return alert("Preencha o campo de repetir senha");
         if(password != confirmPassword)
             return alert("As senhas precisam ser iguais.")
+
+        setLoading(true);
+        try{
+            const userData = {
+                fullName,
+                birthDate,
+                phone: cleanPhone,
+                email,
+                password
+            };
+
+            await axios.post("http://localhost:8080/user", userData);
+
+            alert("Conta criada com sucesso!");
+
+            navigate("/login");
+
+        }catch(err){
+            const errorMessage = err.response?.data?.message || "Erro ao conectar com o servidor.";
+            setApiError(errorMessage);
+        }
+        finally{
+            setLoading(false);
+        }
+
     }
 
 
     return(
         <form onSubmit={handleSubmit} className="w-full space-y-5 bg-[#070A12] flex flex-col">
+
+            {apiError && (
+                <div className="p-3 bg-red-950/30 border border-red-800 text-red-400 text-sm rounded-xl">
+                    {apiError}
+                </div>
+            )}
+
             <div className="flex flex-col gap-1">
                 <p className="text-slate-500 text-xs font-semibold">NOME COMPLETO</p>
                 <Input 
@@ -92,7 +132,9 @@ function SignUpForm(){
                 />
             </div>
             <div className="flex flex-col gap-6 mt-10">
-                <Button type="submit">Cadastrar</Button>
+                <Button type="submit" disabled={loading}>
+                    {loading ? "Cadastrando..." : "Cadastrar"}
+                </Button>
             </div>
         </form>
     );

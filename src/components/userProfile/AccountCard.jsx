@@ -1,14 +1,40 @@
+import { useQuery } from "@tanstack/react-query";
+import FetchUserProfile from "../../hooks/FetchUserProfile";
 import Avatar from "../Avatar";
 
 function AccountCard(){
+
+    const {data: userData, isLoading, isError} = useQuery({
+            queryKey: ['userProfile'],
+            queryFn: FetchUserProfile,
+    });
+
+    if (isLoading) {
+        return (
+            <div className="h-full w-full lg:w-80 bg-[#07101F] rounded-2xl border border-slate-800 flex items-center justify-center p-8 text-slate-400">
+                A carregar perfil...
+            </div>
+        );
+    }
+
+    if (isError) {
+        return (
+            <div className="h-full w-full lg:w-80 bg-[#07101F] rounded-2xl border border-slate-800 flex items-center justify-center p-8 text-red-400">
+                Erro ao carregar dados.
+            </div>
+        );
+    }
+
+    const initialLetter = userData?.fullName?.charAt(0).toUpperCase() || "?";
+
     return(
         <div className="h-full w-full lg:w-80 bg-[#07101F] rounded-2xl border border-slate-800 flex flex-col justify-between p-8 items-center shadow-lg">
             <div className="flex flex-col items-center gap-4 mt-6">
-                <Avatar>Us</Avatar>
+                <Avatar>{initialLetter}</Avatar>
                 
                 <div className="text-center flex flex-col gap-1">
-                    <h2 className="text-white text-xl font-medium">Usuário</h2>
-                    <span className="text-slate-400 text-sm">usuario@email.com</span>
+                    <h2 className="text-white text-xl font-medium">{userData?.fullName}</h2>
+                    <span className="text-slate-400 text-sm">{userData?.email}</span>
                 </div>
             </div>
 
