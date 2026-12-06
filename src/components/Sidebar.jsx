@@ -1,8 +1,38 @@
 import { ChartColumn, ChartPie, Clock5, LayoutDashboard, MessageSquare, Plus, TrendingUp, User } from "lucide-react";
 import Brand from "../components/Brand"
 import Avatar from "./Avatar";
+import { useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import FetchUserProfile from "../hooks/FetchUserProfile";
 
 function Sidebar({isOpen, onClose}){
+
+    const navigate = useNavigate();
+
+    const {data: userData, isLoading, isError} = useQuery({
+            queryKey: ['userProfile'],
+            queryFn: FetchUserProfile,
+    });
+
+    if (isLoading) {
+        return (
+            <div className="h-full w-full lg:w-80 bg-[#07101F] rounded-2xl border border-slate-800 flex items-center justify-center p-8 text-slate-400">
+                A carregar perfil...
+            </div>
+        );
+    }
+
+    if (isError) {
+        return (
+            <div className="h-full w-full lg:w-80 bg-[#07101F] rounded-2xl border border-slate-800 flex items-center justify-center p-8 text-red-400">
+                Erro ao carregar dados.
+            </div>
+        );
+    }
+
+    const initialLetter = userData?.fullName?.charAt(0).toUpperCase() || "?";
+    const firstName = userData?.fullName?.trim().split(/\s+/)[0];
+
     return(
         <>
         <button
@@ -60,9 +90,13 @@ function Sidebar({isOpen, onClose}){
             </div>
 
             <div className="p-6 border-t border-slate-800 flex items-center gap-3">
-                <Avatar>Us</Avatar>
+                <button type="button" onClick={() => navigate("/user-profile")}>
+                    <Avatar>{initialLetter}</Avatar>
+                </button>
                 <div className="flex flex-col">
-                    <span className="text-white text-sm font-medium">Usuário</span>
+                    <button type="button" onClick={() => navigate("/user-profile")}>
+                        <span className="text-white text-sm font-medium">{firstName}</span>
+                    </button>
                 </div>
             </div>
         </aside>
