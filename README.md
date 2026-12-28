@@ -19,7 +19,7 @@ Portfolio-Consolidator--frontend/
 │   ├── components/            # Componentes reutilizáveis (botões, inputs, sidebar, etc.)
 │   │   ├── icons/             # Ícones em SVG
 │   │   ├── login/             # Formulário de login
-│   │   ├── SignUp/            # Formulário de cadastro
+│   │   ├── signUp/            # Formulário de cadastro
 │   │   ├── userProfile/       # Dados cadastrais, segurança e alteração de senha
 │   │   └── welcome/           # Itens da tela de apresentação
 │   ├── hooks/                 # Busca do perfil do usuário na API
