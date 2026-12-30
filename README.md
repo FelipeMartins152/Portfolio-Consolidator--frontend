@@ -67,7 +67,7 @@ Portfolio-Consolidator--frontend/
 
 ### Screenshots
 
-- Tela de Aprensentação
+- Tela de Apresentação
 
 ![Tela de Apresentação](./docs/WelcomePage.png)
 

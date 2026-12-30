@@ -20,7 +20,7 @@ function WelcomePage() {
       <div className="flex flex-col items-center w-full max-w-md">
         <Logo className="w-16 h-16 mb-4" />
         <h1 className="text-5xl font-serif text-white text-center mb-2">
-          ConsolidadorI
+          ConsolidatorI
         </h1>
         <p className="font-serif text-sm text-slate-400 text-center mb-6">
           Sua carteira toda em um lugar
